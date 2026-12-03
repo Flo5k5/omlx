@@ -686,7 +686,9 @@ class TestGguf:
             fields.update({"loop.core_start": 6, "loop.core_end": 18, "num_loops": 3})
         metadata.update({f"{arch}.{key}": value for key, value in fields.items()})
         metadata["general.architecture"] = arch
-        source = write_gguf(tmp_path / "models" / "Inkling-2-Mini-Q4.gguf", metadata)
+        repo = tmp_path / "models" / "unsloth" / "Inkling-2-Mini-GGUF"
+        source = write_gguf(repo / "Inkling-2-Mini-Q4.gguf", metadata)
+        write_gguf(repo / "mmproj-BF16.gguf", {"general.architecture": "clip"}, 512)
         draft = _write_draft(tmp_path / "draft", INKLING2_TEXT, target_layers=48)
 
         models = discover_models(tmp_path / "models", tmp_path / "gguf")

@@ -82,7 +82,7 @@ _HF_MODEL_TYPES = {
 CONFIG_FILE = "config.json"
 _CHAT_TEMPLATE_FILE = "chat_template.jinja"
 _GENERATION_CONFIG_FILE = "generation_config.json"
-_FOLDER_LAYOUT = 6
+_FOLDER_LAYOUT = 7
 
 # The qwen35 pre-tokenizer: Qwen2's letter class extended to combining
 # marks, then byte-level BPE.
@@ -535,6 +535,10 @@ def derive_config(
         vision = {"model_type": projector.get("general.architecture") or "clip"}
         if isinstance(projector.get("clip.projector_type"), str):
             vision["projector_type"] = projector["clip.projector_type"]
+        if inkling:
+            # Transformers 5.25 checks this against text_config.
+            vision["model_type"] = "inkling2_vision"
+            vision["text_hidden_size"] = sizes["hidden_size"]
         config["vision_config"] = vision
     return config
 
